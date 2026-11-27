@@ -25,7 +25,9 @@
         <li><a href="#evidencia">Pruebas</a></li>
         <li><a href="#pendiente">Lo que falta</a></li>
         <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#probar">Probar</a></li>
         <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="terminos.html">Términos</a></li>
       </ul>
     </nav>
   </div>
@@ -35,7 +37,7 @@
 
   <section class="azul portada" id="inicio" aria-labelledby="titulo-portada">
     <div class="ancho">
-      <p class="antetitulo">Prototipo académico · PUCE</p>
+      <p class="antetitulo">Versión beta · Proyecto académico estudiantil</p>
       <h1 id="titulo-portada">Tu rúbrica califica.<br>Tú decides la nota.</h1>
       <p class="bajada">ConectaEDU es un calificador de tareas con IA: sugiere una nota por criterio según la rúbrica del docente, y el docente revisa, edita y aprueba cada nota.</p>
       <div class="acciones">
@@ -77,16 +79,20 @@
         <li>
           <h3>Carga tu rúbrica y los trabajos</h3>
           <p>El docente define sus criterios y puntajes, y sube los trabajos de sus estudiantes.</p>
+          <img class="captura" src="img/paso1.png" alt="Captura: rúbrica de ejemplo con 4 criterios y la lista de trabajos recibidos, con datos inventados.">
         </li>
         <li>
           <h3>La IA sugiere una nota por criterio</h3>
           <p>Cada sugerencia trae la cita del documento que la sustenta y su nivel de confianza.</p>
+          <img class="captura" src="img/paso2.png" alt="Captura: tabla de notas sugeridas para Estudiante 01 a 05 (datos inventados), con su nivel de confianza.">
         </li>
         <li>
           <h3>El docente edita o aprueba</h3>
           <p>Puede cambiar cualquier criterio. Ninguna nota sale sin su aprobación.</p>
+          <img class="captura" src="img/paso3.png" alt="Captura: revisión de una nota por criterio con el botón Aprobar nota (datos inventados).">
         </li>
       </ol>
+      <p class="advertencia claro">Todas las capturas usan cuentas y trabajos inventados.</p>
     </div>
   </section>
 
@@ -127,16 +133,31 @@
     </div>
   </section>
 
+  <section class="azul" id="probar" aria-labelledby="titulo-probar">
+    <div class="ancho probar">
+      <div>
+        <p class="antetitulo">Pruébalo</p>
+        <h2 id="titulo-probar">Escanea el código o entra a la app</h2>
+        <p>Usa los usuarios de prueba <strong>prueba1</strong>, <strong>prueba2</strong> o <strong>prueba3</strong>: ya traen datos inventados. No escribas datos reales.</p>
+        <p><a class="boton principal" href="https://conectaedu-l2j8.onrender.com/">Entrar a la app</a></p>
+      </div>
+      <figure class="qr">
+        <img src="img/qr-app.svg" alt="Código QR que abre https://conectaedu-l2j8.onrender.com/" width="220" height="220">
+        <figcaption>conectaedu-l2j8.onrender.com</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="papel" id="equipo" aria-labelledby="titulo-equipo">
     <div class="ancho">
       <p class="antetitulo">Equipo</p>
       <h2 id="titulo-equipo">Estudiantes de Ingeniería de Sistemas</h2>
       <p class="intro">Prototipo académico de la materia Emprendimiento Tecnológico (NRC 2667), PUCE.</p>
       <ul class="equipo">
-        <li><span class="nombre">Juan</span><span class="rol">Scrum Master</span></li>
-        <li><span class="nombre">Daniel</span><span class="rol">Desarrollo de backend</span></li>
-        <li><span class="nombre">Dilan</span><span class="rol">Desarrollo de backend</span></li>
-        <li><span class="nombre">Samantha</span><span class="rol">Desarrollo de frontend</span></li>
+        <li><span class="nombre">Juan Hoyos</span><span class="rol">Scrum Master</span></li>
+        <li><span class="nombre">Daniel González</span><span class="rol">Líder del equipo y backend</span></li>
+        <li><span class="nombre">Dilan Mena</span><span class="rol">Desarrollo de backend</span></li>
+        <li><span class="nombre">Samantha Nuñez</span><span class="rol">Desarrollo de frontend</span></li>
       </ul>
       <p class="enlace-repo"><a href="https://github.com/DanielGonzalezCeli/ConectaEDU">Código, historias y actas en el repositorio de GitHub</a></p>
     </div>
@@ -145,12 +166,12 @@
 </main>
 
 <footer class="pie">
-  <div class="ancho pie-fila">
-    <p>Proyecto académico · PUCE · Emprendimiento Tecnológico</p>
+  <div class="ancho">
+    <p class="pie-legal">© 2026 ConectaEDU · Proyecto académico estudiantil de Ingeniería de Sistemas de Información de la PUCE, asignatura Emprendimiento Tecnológico, con metodología de aprendizaje-servicio · No es un producto oficial de la PUCE · Profesor tutor: Ing. Francisco Rodríguez, MsC (<a href="mailto:frodriguez@puce.edu.ec">frodriguez@puce.edu.ec</a>) · Versión beta, uso gratuito · Código bajo licencia MIT · <a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos de uso</a> · Contacto: <a href="mailto:danhgc06@gmail.com">danhgc06@gmail.com</a></p>
     <ul class="pie-enlaces">
-      <li><a href="privacidad.html">Política de privacidad</a></li>
+      <li><a href="index.html">Inicio</a></li>
       <li><a href="https://github.com/DanielGonzalezCeli/ConectaEDU">Repositorio en GitHub</a></li>
-      <li>Código bajo licencia MIT</li>
+      <li>Íconos y logo: propios · Tipografías: licencia OFL</li>
     </ul>
   </div>
 </footer>

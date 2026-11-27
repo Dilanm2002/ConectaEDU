@@ -13,7 +13,8 @@ const RUTAS = [
   [/^\/docente\/clase\/([\w-]+)\/(resumen|material|tareas|actividad|estudiantes)$/, vistaClaseDocente, 'docente'],
   [/^\/estudiante$/, vistaEstudianteInicio, 'estudiante'],
   [/^\/estudiante\/clase\/([\w-]+)$/, vistaTutorEstudiante, 'estudiante'],
-  [/^\/tutor-real$/, vistaTutorReal, '*'] // cualquier rol con sesión
+  [/^\/tutor-real$/, vistaTutorReal, '*'], // cualquier rol con sesión
+  [/^\/acerca$/, vistaAcerca, 'libre'] // con o sin sesión
 ];
 
 let rutaAnterior = null;
@@ -24,9 +25,10 @@ function render() {
   const ruta = location.hash.slice(1) || '/ingresar';
   const coincidencia = RUTAS.map(([re, vista, rol]) => ({ m: ruta.match(re), vista, rol })).find(x => x.m);
   if (!coincidencia) { ir(inicioDelRol()); return; }
-  if (coincidencia.rol === '*' && !APP.usuario) { ir('/ingresar'); return; }
-  if (coincidencia.rol && coincidencia.rol !== '*' && (!APP.usuario || APP.usuario.rol !== coincidencia.rol)) { ir(APP.usuario ? inicioDelRol() : '/ingresar'); return; }
-  if (!coincidencia.rol && APP.usuario) { ir(inicioDelRol()); return; }
+  if (coincidencia.rol === 'libre') { /* abierta para todos */ }
+  else if (coincidencia.rol === '*' && !APP.usuario) { ir('/ingresar'); return; }
+  else if (coincidencia.rol && coincidencia.rol !== '*' && (!APP.usuario || APP.usuario.rol !== coincidencia.rol)) { ir(APP.usuario ? inicioDelRol() : '/ingresar'); return; }
+  else if (!coincidencia.rol && APP.usuario) { ir(inicioDelRol()); return; }
 
   const v = coincidencia.vista(...coincidencia.m.slice(1));
   if (!v) return; // la vista redirigió
@@ -49,13 +51,20 @@ function marco(v) {
         '<div class="menu oculto" id="menu">' +
           '<div class="quien"><b>' + esc(u.nombre) + '</b>' + esc(u.correo) + '</div>' +
           '<button data-accion="rol">' + icono('cambiar') + 'Ver como ' + otroRol + '</button>' +
-          '<button data-accion="reiniciar">' + icono('reloj') + 'Reiniciar la demostración</button>' +
+          '<button data-accion="acerca">' + icono('info') + 'Acerca de ConectaEdu</button>' +
+          '<button data-accion="reiniciar">' + icono('basura') + 'Borrar mi cuenta y mis datos</button>' +
           '<button data-accion="salir">' + icono('salir') + 'Cerrar sesión</button>' +
         '</div>' +
       '</div>' +
     '</header>' +
     '<div class="cuerpo">' + (v.lateral || '') + '<main class="contenido">' + v.html + '</main></div>' +
-    '<div class="pie">ConectaEdu · Emprendimiento Tecnológico · PUCE · Prototipo para validación, no es un producto terminado</div>';
+    '<div class="pie">ConectaEdu · <b>Versión beta</b> · Proyecto académico estudiantil, no es un producto oficial de la PUCE · <a href="#/acerca">Acerca de</a> · Contacto: <a href="mailto:danhgc06@gmail.com">danhgc06@gmail.com</a></div>';
+}
+
+// En la beta no hay base de datos: borrar la cuenta es vaciar la memoria de la pestaña.
+function confirmarBorrado() {
+  try { return window.confirm('¿Borrar tu cuenta de prueba y todos los datos de esta sesión? No se puede deshacer.'); }
+  catch (e) { return true; }
 }
 
 function enlazarMarco(raiz) {
@@ -70,9 +79,12 @@ function enlazarMarco(raiz) {
       APP.usuario = Object.assign({ rol }, DATOS.cuentas[rol]);
       toast('Ahora ves la página como ' + rol);
       ir('/' + rol);
+    } else if (accion === 'acerca') {
+      ir('/acerca');
     } else if (accion === 'reiniciar') {
+      if (!confirmarBorrado()) return;
       iniciarDatos(); borradorClase = null; borradorTarea = null; rolIngreso = 'docente';
-      toast('Demostración reiniciada');
+      toast('Se borraron tu cuenta de prueba y todos los datos de esta sesión');
       ir('/ingresar');
     } else {
       APP.usuario = null;

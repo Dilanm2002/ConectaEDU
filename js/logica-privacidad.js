@@ -12,7 +12,8 @@ const AVISO_PRIVACIDAD = {
     'Los trabajos y la rúbrica se envían al proveedor de IA (Anthropic) <b>solo para sugerir la nota</b>. ' +
       'El servidor de ConectaEdu <b>no los guarda</b>: solo registra datos de uso (fecha, modelo, tokens y tiempo).',
     '<b>Para pruebas usa trabajos anonimizados</b>: sin nombres, cédulas, correos ni otros datos que identifiquen al estudiante. El nombre del archivo no se envía.',
-    'Los resultados viven solo en esta pestaña: al recargar la página se pierden. Descárgalos antes de salir.'
+    '<b>Tu texto se envía a un servicio de IA para generar la respuesta. No escribas nombres ni datos de salud.</b>',
+    'Los resultados viven solo en esta pestaña: al recargar la página se pierden. Descárgalos antes de salir. Para pedir que se borren tus datos, escribe a danhgc06@gmail.com.'
   ],
   casilla: 'He leído el aviso de privacidad y acepto que los trabajos y la rúbrica se envíen al proveedor de IA para sugerir la nota.',
   faltaCasilla: 'Marca la casilla para continuar.'

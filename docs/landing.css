@@ -150,3 +150,13 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); max-width: 30ch; margin-bottom: 1.2
   .tabla td, .tabla tbody th { border: none; border-bottom: 1px solid var(--linea-papel); }
   .tabla td::before { content: attr(data-titulo); display: block; font-weight: 700; font-size: .85rem; color: var(--tinta-suave); }
 }
+
+/* Beta: capturas, QR y pie completo */
+.pasos .captura { display: block; width: 100%; height: auto; margin-top: 1rem; border-radius: 10px; border: 1px solid var(--linea-azul); background: #fff; }
+.advertencia.claro { color: var(--claro-suave); }
+.probar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
+.probar > div { flex: 1 1 320px; }
+.qr { margin: 0; background: #fff; padding: 14px 14px 10px; border-radius: 14px; text-align: center; }
+.qr img { display: block; width: 220px; height: 220px; }
+.qr figcaption { color: #0f172a; font-weight: 600; font-size: .95rem; margin-top: .4rem; }
+.pie-legal { margin: 0 0 1rem; line-height: 1.6; }

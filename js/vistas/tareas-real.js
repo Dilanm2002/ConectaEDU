@@ -62,7 +62,7 @@ function enlazarTrabajosReal(raiz, b, clase, claseId) {
   $('#pegar').addEventListener('click', async () => {
     const r = await abrirVentana('Pegar el texto de un trabajo',
       '<div class="campo"><label for="p-nombre">Nombre para identificarlo (opcional)</label><input type="text" id="p-nombre" placeholder="Trabajo ' + ((b.contador || 0) + 1) + '"></div>' +
-      '<div class="campo"><label for="p-texto">Texto del trabajo</label><textarea id="p-texto" rows="12"></textarea><span class="ayuda">Usa trabajos anonimizados: sin nombres, cédulas ni correos.</span></div>',
+      '<div class="campo"><label for="p-texto">Texto del trabajo</label><textarea id="p-texto" rows="12"></textarea><span class="aviso-ia">Tu texto se envía a un servicio de IA para generar la respuesta. No escribas nombres ni datos de salud.</span><span class="ayuda">Usa trabajos anonimizados: sin nombres, cédulas ni correos.</span></div>',
       [{ texto: 'Cancelar', clase: 'fantasma', valor: () => null },
        { texto: 'Agregar trabajo', valor: f => {
          const texto = f.querySelector('#p-texto').value;

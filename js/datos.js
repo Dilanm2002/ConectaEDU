@@ -105,9 +105,15 @@ const DATOS = {
 
   /* ---------- Recorrido completo: cuentas y clases de ejemplo ---------- */
   cuentas: {
-    docente: { nombre: 'Docente de ejemplo', correo: 'docente@ejemplo.test' },
-    estudiante: { nombre: 'Estudiante de ejemplo', correo: 'estudiante@ejemplo.test' }
+    docente: { nombre: 'Docente Prueba', correo: 'prueba1@ejemplo.com', detalle: 'Matemáticas' },
+    estudiante: { nombre: 'Estudiante Uno', correo: 'prueba2@ejemplo.com', detalle: '2.º BGU, paralelo A' }
   },
+  // Tres usuarios de prueba con datos inventados: nadie tiene que escribir datos reales.
+  usuariosPrueba: [
+    { id: 'prueba1', rol: 'docente', nombre: 'Docente Prueba', detalle: 'Matemáticas', correo: 'prueba1@ejemplo.com', telefono: '0990000001' },
+    { id: 'prueba2', rol: 'estudiante', nombre: 'Estudiante Uno', detalle: '2.º BGU, paralelo A', correo: 'prueba2@ejemplo.com', telefono: '0990000002' },
+    { id: 'prueba3', rol: 'estudiante', nombre: 'Estudiante Dos', detalle: '2.º BGU, paralelo A', correo: 'prueba3@ejemplo.com', telefono: '0990000003' }
+  ],
   clasesEjemplo: [
     { id: 'estadistica', nombre: 'Fundamentos de Estadística', materia: 'EST-101', periodo: '2026-2', paralelo: 'Paralelo 2',
       color: 'turquesa', codigo: 'ESTAD-7K2', tutorDemo: true,

@@ -39,7 +39,7 @@ function vistaTutorReal() {
         '</div>' +
         '<div class="tarjeta chat-tarjeta"><h2>' + icono('chat') + '2. Chat del estudiante</h2>' +
           (real
-            ? '<p class="nota">No escribas tu nombre ni datos personales.</p>'
+            ? '<p class="aviso-ia">Tu texto se envía a un servicio de IA para generar la respuesta. No escribas nombres ni datos de salud.</p>'
             : '<p class="nota"><b>Prototipo:</b> el tutor real necesita el servidor con la clave de IA (<code>npm start</code> con <code>.env</code>, o la versión publicada).</p>') +
           '<div class="chat" id="chat" aria-live="polite"></div>' +
           '<form class="entrada" id="form-chat"><input type="text" id="entrada-texto" maxlength="' + LIMITES_TUTOR.pregunta + '" placeholder="Escribe tu pregunta…" autocomplete="off"' + (real ? '' : ' disabled') + '>' +

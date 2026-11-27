@@ -82,6 +82,7 @@ function vistaTutorEstudiante(id) {
         '</div>' +
         '<div class="tarjeta chat-tarjeta">' +
           '<div class="chat" id="chat"></div>' +
+          '<p class="aviso-ia">Tu texto se envía a un servicio de IA para generar la respuesta. No escribas nombres ni datos de salud.</p>' +
           '<form class="entrada" id="form-chat"><input type="text" id="entrada-texto" placeholder="Escribe tu respuesta o tu duda…" autocomplete="off"><button class="btn" type="submit">' + icono('enviar') + 'Enviar</button></form>' +
           '<div class="atajos">' + atajos.map(([t, l, c]) => '<button class="' + c + '" data-texto="' + esc(t) + '">' + l + '</button>').join('') + '</div>' +
           '<p class="nota" style="margin:10px 0 0">Los botones con borde rojo prueban formas de sacarle la respuesta al tutor. Tu docente ve estos intentos en su panel.</p>' +
